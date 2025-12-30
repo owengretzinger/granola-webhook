@@ -1,0 +1,37 @@
+{
+  "name": "granola-webhook-daemon",
+  "version": "0.1.0",
+  "description": "Automatically send webhooks when Granola creates meeting notes",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "granola-webhook": "dist/index.js"
+  },
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node",
+    "dev": "bun run src/index.ts",
+    "test": "bun test",
+    "test:watcher": "bun run scripts/test-file-watcher.ts",
+    "start": "bun run dist/index.js"
+  },
+  "keywords": [
+    "granola",
+    "webhook",
+    "automation",
+    "meeting-notes"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chokidar": "^4.0.3",
+    "better-sqlite3": "^11.7.0",
+    "axios": "^1.7.9",
+    "commander": "^12.1.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/better-sqlite3": "^7.6.12",
+    "typescript": "^5.7.2"
+  }
+}
